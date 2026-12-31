@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySprout — Academic Advantage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🌱</span>
+        <span class="brand-name">StudySprout</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-section="dashboard">Dashboard</button>
+        <button class="nav-item" data-section="syllabus-card">Syllabus &amp; Notes</button>
+        <button class="nav-item" data-section="grammar-card">Grammar Polisher</button>
+        <button class="nav-item" data-section="tracker-card">Study Tracker</button>
+        <button class="nav-item" data-section="vault-card">Private Vault</button>
+        <button class="nav-item" data-section="movies-card">Movie Rewards</button>
+        <button class="nav-item" data-section="ai-card">AI Q&amp;A</button>
+      </nav>
+
+      <div class="student-badge">
+        <div class="avatar" aria-hidden="true">A</div>
+        <div>
+          <div class="student-name">Alice</div>
+          <div class="student-grade">Grade 11 · Netrix 2.0</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1>Good morning, Alice!</h1>
+          <p class="subtitle">Small, steady sessions unlock your next episode.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill pill-amber" id="streak-pill">🔥 5 Days</span>
+          <span class="pill pill-amber" id="points-pill">⭐ 350 Points</span>
+          <button class="btn btn-ghost" id="test-pet-btn" type="button">Test Pet Pop-up</button>
+        </div>
+      </header>
+
+      <section class="grid" aria-label="Study workspace">
+        <!-- 1. Study Tracker -->
+        <article class="card span-2" id="tracker-card">
+          <div class="card-head">
+            <h2>Study Tracker</h2>
+            <span class="tag" id="session-label">Biology Ch. 3</span>
+          </div>
+          <div class="tracker-body">
+            <div class="timer-box">
+              <div class="timer-ring">
+                <span id="timer-display">25:00</span>
+              </div>
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="start-btn" type="button">Start</button>
+                <button class="btn btn-secondary" id="pause-btn" type="button">Pause</button>
+                <button class="btn btn-ghost" id="reset-btn" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="bars-box">
+              <div class="bars-title">Weekly Focus Hours</div>
+              <div class="bars" id="weekly-bars"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Grammar Polisher -->
+        <article class="card" id="grammar-card">
+          <div class="card-head">
+            <h2>Grammar Polisher</h2>
+          </div>
+          <textarea
+            id="grammar-input"
+            rows="3"
+            placeholder="Paste a sentence to polish..."
+          >I werat in particle of Biology Chapter 3.</textarea>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="polish-btn" type="button">Polish Text</button>
+          </div>
+          <div class="output-box" id="grammar-output">
+            Polished: Ready when you click Polish Text.
+          </div>
+        </article>
+
+      <!-- 3. Syllabus-to-Notebook & Summary -->
+<article class="card span-2" id="syllabus-card">
+  <div class="card-head">
+    <h2>Syllabus-to-Notebook &amp; Summary</h2>
+    <span class="tag" id="notebook-count">0 notebooks</span>
+  </div>
+
+  <div class="syllabus-layout">
+    <!-- Input Side -->
+    <div class="syllabus-form">
+      <input
+        id="syllabus-title"
+        type="text"
+        placeholder="Notebook title (e.g. Grade 10 ICT — Logic Gates)"
+      />
+      <textarea
+        id="syllabus-raw"
+        rows="5"
+        placeholder="Paste syllabus bullet points or chapters here (one per line)&#10;e.g.&#10;1. Basic Logic Gates (AND, OR, NOT)&#10;2. Truth Tables &amp; Boolean Expressions&#10;3. Combinational Circuits"
+      ></textarea>
+
+      <div class="card-actions">
+        <button class="btn btn-primary" id="generate-notes-btn" type="button">
+          Generate Notebook
+        </button>
+        <button class="btn btn-secondary" id="load-sample-syllabus" type="button">
+          Load Sample
+        </button>
+      </div>
+    </div>
+
+    <!-- Saved Notebooks Side -->
+    <div class="syllabus-output">
+      <div class="bars-title">Your Generated Notebooks</div>
+      <div class="notebook-list" id="notebook-list"></div>
+    </div>
+  </div>
+</article>
+
+
+        <!-- 4. Private Study Vault -->
+        <article class="card" id="vault-card">
+          <div class="card-head">
+            <h2>Private Study Vault</h2>
+            <span class="tag" id="vault-count">0 items</span>
+          </div>
+          <div class="inline-form">
+            <input id="vault-name" type="text" placeholder="File name (e.g. Math_Sheet.pdf)" />
+            <button class="btn btn-secondary" id="vault-add-btn" type="button">Add</button>
+          </div>
+          <ul class="list" id="vault-list"></ul>
+        </article>
+
+        <!-- 5. AI Q&A Assistant -->
+        <article class="card" id="ai-card">
+          <div class="card-head">
+            <h2>AI Q&amp;A</h2>
+          </div>
+          <div class="chips">
+            <button class="chip" type="button" data-q="Summarize my latest chapter">
+              Summarize chapter
+            </button>
+            <button class="chip" type="button" data-q="Quiz me on key definitions">
+              Quick quiz
+            </button>
+          </div>
+          <div class="inline-form">
+            <input id="ai-input" type="text" placeholder="Ask about your notes..." />
+            <button class="btn btn-primary" id="ai-send-btn" type="button">Ask</button>
+          </div>
+          <div class="output-box" id="ai-output">
+            Grounded Q&amp;A will connect to your backend AI gateway.
+          </div>
+        </article>
+
+        <!-- 6. Day-by-Day Movie Series Unlocks -->
+        <article class="card span-2" id="movies-card">
+          <div class="card-head">
+            <h2>Day-by-Day Movie Series Unlocks</h2>
+            <span class="tag">Trailer &amp; Watchlist Passes</span>
+          </div>
+          <div class="passes" id="movie-passes"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Corner Pet Pop-up (no card block) -->
+  <div class="pet-popup" id="pet-popup" role="status" aria-live="polite">
+    <div class="pet-bubble">
+      <span id="pet-message">Take a 5-min stretch!</span>
+      <div class="pet-actions">
+        <button type="button" id="pet-snooze">Snooze</button>
+        <button type="button" id="pet-dismiss" aria-label="Dismiss reminder">×</button>
+      </div>
+    </div>
+    <svg class="pet-fox" viewBox="0 0 120 100" width="96" height="80" aria-hidden="true">
+      <polygon points="24,42 14,10 46,28" fill="#D9824B" />
+      <polygon points="96,42 106,10 74,28" fill="#D9824B" />
+      <polygon points="27,38 20,18 41,30" fill="#FAF7F0" />
+      <polygon points="93,38 100,18 79,30" fill="#FAF7F0" />
+      <ellipse cx="60" cy="56" rx="36" ry="30" fill="#E3935B" />
+      <path d="M28,62 Q60,92 92,62 Q78,84 60,84 Q42,84 28,62 Z" fill="#FAF7F0" />
+      <circle cx="46" cy="54" r="4.5" fill="#2E2A3B" />
+      <circle cx="74" cy="54" r="4.5" fill="#2E2A3B" />
+      <circle cx="47.5" cy="52.5" r="1.5" fill="#FFFFFF" />
+      <circle cx="75.5" cy="52.5" r="1.5" fill="#FFFFFF" />
+      <ellipse cx="60" cy="65" rx="5.5" ry="4" fill="#2E2A3B" />
+      <path d="M54,71 Q60,76 66,71" fill="none" stroke="#2E2A3B" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

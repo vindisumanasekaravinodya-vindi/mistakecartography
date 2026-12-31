@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySprout — PDF Notebook Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span>🌱</span><span class="brand-name">StudySprout</span></div>
+      <nav class="nav-list">
+        <a class="nav-item" href="index.html">← Back to Dashboard</a>
+        <button class="nav-item active" type="button">PDF Notebook Studio</button>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1>PDF-to-Notebook Studio</h1>
+          <p class="subtitle">Upload a 10–50 page lesson PDF to generate chapters, summaries, and study checklists.</p>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>1. Upload &amp; Configure</h2>
+          <input id="pdf-file" type="file" accept="application/pdf" />
+          <div class="inline-form">
+            <input id="page-start" type="number" min="1" value="1" placeholder="Start page" />
+            <input id="page-end" type="number" min="1" value="50" placeholder="End page" />
+          </div>
+          <button class="btn btn-primary" id="run-pdf-btn" type="button">Generate Notebook</button>
+          <div class="output-box" id="pdf-status">Waiting for a PDF (10–50 pages recommended).</div>
+        </article>
+
+        <article class="card">
+          <h2>2. Generated Notebook Preview</h2>
+          <div id="pdf-notebook-preview" class="output-box">
+            Chapters, summaries, and page citations will appear here.
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="notebook.js"></script>
+</body>
+</html>
